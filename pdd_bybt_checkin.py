@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-拼多多「百亿补贴会员」每日打卡领积分 + 扫码登录续期 —— 青龙面板脚本
+PDD「百亿补贴会员」每日打卡领积分 + 扫码登录续期 —— 青龙面板脚本
 
 功能（支持多账号）：
   1. 每日打卡：按账号池逐个执行；GET 会员页读 SSR 状态，POST manual_sign 领积分（幂等），账号间随机间隔；
-  2. 扫码登录：--login 生成拼多多官方「扫码登录」二维码，App 扫一扫确认后换取新 Cookie 并落盘；
+  2. 扫码登录：--login 生成 PDD 官方「扫码登录」二维码，App 扫一扫确认后换取新 Cookie 并落盘；
      --login-count N（或 PDD_BYBT_LOGIN_COUNT=N）可连续扫码登录 N 个账号，逐个写入账号池；
   3. 自动续登：某个账号 Cookie 失效（接口 424 / error_code 40001）时，仅对该账号拉起扫码登录续期，
      不影响其他账号；扫码后写回 Cookie 文件并继续打卡。
@@ -53,7 +53,7 @@ MEMBER_URL = (
 SIGN_API = "https://api.pinduoduo.com/api/brand-burberry/bybt_point/manual_sign"
 LOGIN_API = "https://mobile.yangkeduo.com/proxy/api"
 
-# 拼多多 App WebView UA（打卡接口需要）
+# PDD App WebView UA（打卡接口需要）
 UA = (
     "android Mozilla/5.0 (Linux; Android 9; V2307A Build/PQ3A.190605.06171036; wv) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/91.0.4472.114 Mobile Safari/537.36  "
@@ -235,7 +235,7 @@ QR_WEB_HTML = "pdd_bybt_login_qr.html"
 QR_WEB_HTML_TPL = """<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拼多多扫码登录</title>
+<title>PDD 扫码登录</title>
 <style>
 body{margin:0;padding:22px 14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#222;text-align:center}
 .card{max-width:460px;margin:0 auto;background:#fff;border-radius:14px;padding:18px 16px 24px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
@@ -246,9 +246,9 @@ p{font-size:14px;line-height:1.7;color:#555;margin:10px 0}
 .count{font-size:15px;color:#333}
 </style></head>
 <body><div class="card">
-<h1>拼多多 · 百亿补贴会员扫码登录</h1>
+<h1>PDD · 百亿补贴会员扫码登录</h1>
 <img src="pdd_bybt_login_qr.png?t=__TS__" alt="登录二维码">
-<p>用手机 <span class="big">拼多多 App → 扫一扫</span> 扫这个码，<br>并在手机上点「确认登录」</p>
+<p>用手机 <span class="big">PDD App → 扫一扫</span> 扫这个码，<br>并在手机上点「确认登录」</p>
 <p class="count">剩余有效时间：<span id="cd">__TIMEOUT__</span> 秒<br>扫码确认后本页可直接关闭</p>
 </div>
 <script>
@@ -380,7 +380,7 @@ def qr_login(timeout=None, png_path=None):
                 log(f"等待扫码中…已等待 {waited}s（超时 {timeout}s）")
             time.sleep(QR_POLL_INTERVAL)
         if not ticket:
-            raise TimeoutError(f"扫码超时（{timeout}s 内未在拼多多 App 确认登录）")
+            raise TimeoutError(f"扫码超时（{timeout}s 内未在 PDD App 确认登录）")
 
         st, tx, hdrs = post_json(
             LOGIN_API + "/api/sigerus/auth/ticket?pdduid=0",
@@ -535,7 +535,7 @@ def check_account(cookie_str, dry_run=False, force=False):
 def do_login_and_save(reason=None, expect_uid=None):
     if reason:
         log(reason)
-    log("===== 启动扫码登录：请用拼多多 App「扫一扫」扫描下方二维码 / 查看图片 =====")
+    log("===== 启动扫码登录：请用 PDD App「扫一扫」扫描下方二维码 / 查看图片 =====")
     ck = qr_login()
     fp = save_cookie(ck)
     new_uid = str(ck.get("pdd_user_id", ""))
@@ -569,7 +569,7 @@ def main():
     force = "--force" in sys.argv or os.environ.get("PDD_BYBT_FORCE") == "1"
     auto_login = os.environ.get("PDD_BYBT_AUTO_LOGIN", "1") != "0" and "--no-auto-login" not in sys.argv
 
-    log("===== 拼多多百亿补贴会员 每日打卡 =====")
+    log("===== PDD 百亿补贴会员 每日打卡 =====")
 
     # 查看账号池
     if "--list" in sys.argv:
@@ -587,7 +587,7 @@ def main():
         for k in range(1, count + 1):
             reason = None
             if count > 1:
-                reason = f"----- 连续扫码登录：第 {k}/{count} 个账号（请在拼多多 App 切换到要登录的账号后扫码） -----"
+                reason = f"----- 连续扫码登录：第 {k}/{count} 个账号（请在 PDD App 切换到要登录的账号后扫码） -----"
             try:
                 ck = do_login_and_save(reason=reason)
                 new_cookies.append(ck)
@@ -623,7 +623,7 @@ def main():
                 elif auto_login:
                     try:
                         ck = do_login_and_save(
-                            f"账号 {mask(fail_uid)} 的 Cookie 已失效，进入扫码登录续期…（请用该账号的拼多多 App 扫码）",
+                            f"账号 {mask(fail_uid)} 的 Cookie 已失效，进入扫码登录续期…（请用该账号的 PDD App 扫码）",
                             expect_uid=fail_uid,
                         )
                         res = check_account(dump_cookie(ck), dry_run=dry_run, force=force)
