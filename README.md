@@ -49,9 +49,14 @@
 ```bash
 git clone https://gitee.com/FadeTube/pdd-bybt-checkin.git
 # 或
-git clone https://github.com/<your-name>/pdd-bybt-checkin.git
+git clone https://github.com/fadetube/pdd-bybt-checkin.git
 cd pdd-bybt-checkin
 ```
+
+仓库地址：
+
+- Gitee：https://gitee.com/FadeTube/pdd-bybt-checkin
+- GitHub：https://github.com/fadetube/pdd-bybt-checkin
 
 ### 2. 登录（首次 / 加账号 / Cookie 过期）
 
