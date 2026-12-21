@@ -1,0 +1,27 @@
+# 本地登录态（含 Token，切勿提交）
+pdd_bybt_cookie.txt
+pdd_bybt_cookie*.txt
+*.cookie
+*.session
+
+# 扫码登录临时产物
+pdd_login_qr.png
+pdd_bybt_login_qr.png
+pdd_bybt_login_qr.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
