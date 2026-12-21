@@ -4,6 +4,8 @@
 
 > 仅用于个人学习与自动化实践；请遵守平台服务协议，合理使用。接口可能随平台更新而变化。
 
+> 仓库地址：GitHub <https://github.com/fadetube/pdd-bybt-checkin> ｜ Gitee <https://gitee.com/FadeTube/pdd-bybt-checkin>
+
 ## 功能特性
 
 - **每日自动打卡**：读取会员页 SSR 状态 + 调用 `manual_sign` 接口领取积分，已打卡自动跳过（幂等）
@@ -47,16 +49,11 @@
 ### 1. 获取脚本
 
 ```bash
-git clone https://gitee.com/FadeTube/pdd-bybt-checkin.git
-# 或
 git clone https://github.com/fadetube/pdd-bybt-checkin.git
+# 或
+git clone https://gitee.com/FadeTube/pdd-bybt-checkin.git
 cd pdd-bybt-checkin
 ```
-
-仓库地址：
-
-- Gitee：https://gitee.com/FadeTube/pdd-bybt-checkin
-- GitHub：https://github.com/fadetube/pdd-bybt-checkin
 
 ### 2. 登录（首次 / 加账号 / Cookie 过期）
 
